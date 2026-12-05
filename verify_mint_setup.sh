@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# ==============================================================================
+# =========================================================================================
 # Linux Mint 22.3 (Cinnamon) Setup & Verification Test Script
-# ==============================================================================
+# =========================================================================================
 # Checks CLI tools, system performance settings, firewall, Nemo actions, and notifications.
-# ==============================================================================
+# =========================================================================================
 
 set -u
 
@@ -41,7 +41,7 @@ check_file() {
 }
 
 echo -e "${BLUE}==============================================================================${NC}"
-echo -e "${BLUE} Linux Mint 22 Verification & Health Check ${NC}"
+echo -e "${BLUE} Linux Mint 22.3 (Cinnamon) Verification & Health Check ${NC}"
 echo -e "${BLUE}==============================================================================${NC}"
 
 # 1. Checking Core Productivity & Media CLI Dependencies
@@ -102,6 +102,7 @@ check_file "$NEMO_DIR/pdf-compress.nemo_action" "PDF Compress Nemo Action"
 check_file "$NEMO_DIR/convert-to-webp.nemo_action" "Convert to WebP Nemo Action"
 check_file "$NEMO_DIR/open-in-vscode.nemo_action" "Open in VS Code Nemo Action"
 check_file "$NEMO_DIR/extract-mp3.nemo_action" "Extract MP3 audio from any video file"
+check_file "$NEMO_DIR/extract-multi-mp3.nemo_action" "Extract MP3 audio from multiple files"
 
 # 4. Desktop Notification Functional Test
 echo -e "\n${YELLOW}4. Desktop Notification Functional Test${NC}"

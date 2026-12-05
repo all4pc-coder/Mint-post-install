@@ -1,0 +1,9 @@
+[Nemo Action]
+Name=Extract MP3 Audio multi
+Comment=Extract high-quality MP3 audio from selected video files using FFmpeg
+Exec=bash -c 'for f in "$@"; do if ffmpeg -i "$f" -vn -acodec libmp3lame -q:a 2 "$f.mp3" -y; then notify-send "Audio Extraction Complete" "Saved: $f.mp3"; else notify-send "Audio Extraction Failed" "Error processing: $f"; fi; done' _ %F
+Icon-Name=audio-x-generic
+Selection=Any
+Extensions=mp4;mkv;avi;mov;webm;flv;wmv;ogv;
+Quote=double
+
