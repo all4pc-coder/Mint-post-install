@@ -67,6 +67,7 @@ check_cmd "inxi" "inxi (System Information)"
 check_cmd "pdfarranger" "PDF Arranger"
 check_cmd "xournalpp" "Xournal++"
 check_cmd "okular" "Okular PDF Viewer"
+check_cmd "shellcheck" "Shell script analysis tool"
 check_cmd "preload" "Preload Launch Daemon"
 check_cmd "notify-send" "libnotify-bin (Desktop Notifications)"
 

@@ -31,7 +31,7 @@ log "Step 1: Updating Package Repositories..."
 apt update && apt upgrade -y
 
 log "Step 2: Installing Codecs, Utilities & Notification Daemon..."
-apt install -y mint-meta-codecs ghostscript imagemagick poppler-utils ffmpeg xclip libnotify-bin inxi micro htop curl git preload
+apt install -y mint-meta-codecs ghostscript imagemagick poppler-utils ffmpeg xclip libnotify-bin inxi micro htop curl git shellcheck preload
 
 log "Step 3: Enabling UFW Firewall..."
 systemctl is-active --quiet ufw || ufw --force enable
