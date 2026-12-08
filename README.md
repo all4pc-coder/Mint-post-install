@@ -30,12 +30,13 @@ Adds right-click context menu shortcuts directly inside the Nemo file manager:
 * **`extract-mp3.nemo_action`** — Extracts high-quality VBR MP3 audio (`-q:a 2`) from selected video files via FFmpeg with desktop notifications. *(Run `nemo -q` to reload new actions.)*
 * **`open-in-vscode.nemo_action`** — Opens files or folders directly in Visual Studio Code.
 * **`pdf-compress.nemo_action`** — Compresses PDF files right from the file manager.
+* **`organize-photos.nemo_action`** — Sorts photos into `Year/` folders and videos into `Year/movies/` based on the year coded in the filename (uses `~/.local/bin/organize_photos.sh`).
 
 ### 3. Verification & Health Check Script (`verify_mint_setup.sh`)
 A diagnostic script that audits your setup and prints a pass/fail summary across four areas:
 * **CLI & GUI Dependencies:** Verifies `gs`, `convert`, `pdfinfo`, `ffmpeg`, `xclip`, `inxi`, `pdfarranger`, `xournalpp`, `okular`, `preload`, and `notify-send`.
 * **System & Security Settings:** Confirms `vm.swappiness` equals `10`, `fstrim.timer` is enabled, and UFW is active.
-* **Nemo Actions:** Checks that all four `.nemo_action` files exist in `~/.local/share/nemo/actions/`.
+* **Nemo Actions:** Checks that all `.nemo_action` files and helper scripts exist in `~/.local/share/nemo/actions/` and `~/.local/bin/`.
 * **Desktop Notifications:** Sends a live `notify-send` test alert to verify D-Bus desktop notifications work properly.
 
 ---

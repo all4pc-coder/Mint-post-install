@@ -21,6 +21,9 @@ fi
 TARGET_USER="${SUDO_USER:-$USER}"
 TARGET_HOME=$(eval echo "~$TARGET_USER")
 
+# Ensure script runs relative to its own repository directory
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+
 log "Starting Linux Mint 22.3 Post-Installation Setup..."
 info "Target User: $TARGET_USER (Home: $TARGET_HOME)"
 
@@ -55,18 +58,29 @@ if [[ -f "$USER_BASHRC" ]] && ! grep -q "Linux Mint Custom Aliases" "$USER_BASHR
     echo "$ALIAS_BLOCK" >> "$USER_BASHRC"
 fi
 
-log "Step 6: Deploying Nemo Action Context Files..."
+log "Step 6: Deploying User Scripts & Nemo Actions..."
+USER_BIN="$TARGET_HOME/.local/bin"
 NEMO_DIR="$TARGET_HOME/.local/share/nemo/actions"
-mkdir -p "$NEMO_DIR"
+mkdir -p "$USER_BIN" "$NEMO_DIR"
 
+# Deploy helper scripts (e.g., organize_photos.sh)
+if [[ -f "organize_photos.sh" ]]; then
+    info "Installing helper script: organize_photos.sh"
+    cp "organize_photos.sh" "$USER_BIN/"
+    chmod 755 "$USER_BIN/organize_photos.sh"
+fi
+
+# Deploy Nemo actions and inject target username into Exec paths
 for action_file in *.nemo_action; do
     if [[ -f "$action_file" ]]; then
         info "Installing context action: $action_file"
-        cp "$action_file" "$NEMO_DIR/"
+        sed "s/YOUR_USERNAME/$TARGET_USER/g" "$action_file" > "$NEMO_DIR/$action_file"
         chmod 644 "$NEMO_DIR/$action_file"
     fi
 done
-chown -R "$TARGET_USER:$TARGET_USER" "$TARGET_HOME/.local/share/nemo"
+
+chown -R "$TARGET_USER:$TARGET_USER" "$TARGET_HOME/.local/bin" "$TARGET_HOME/.local/share/nemo"
+
 
 log "Step 7: System Cleanup..."
 apt autoremove -y

@@ -40,6 +40,18 @@ check_file() {
     fi
 }
 
+check_exec() {
+    local file_path="$1"
+    local friendly_name="$2"
+    if [[ -x "$file_path" ]]; then
+        echo -e "${GREEN}[PASS]${NC} Executable: $friendly_name"
+        PASSED_CHECKS=$((PASSED_CHECKS + 1))
+    else
+        echo -e "${RED}[FAIL]${NC} Missing or not executable: $friendly_name ($file_path)"
+        FAILED_CHECKS=$((FAILED_CHECKS + 1))
+    fi
+}
+
 echo -e "${BLUE}==============================================================================${NC}"
 echo -e "${BLUE} Linux Mint 22.3 (Cinnamon) Verification & Health Check ${NC}"
 echo -e "${BLUE}==============================================================================${NC}"
@@ -103,6 +115,8 @@ check_file "$NEMO_DIR/convert-to-webp.nemo_action" "Convert to WebP Nemo Action"
 check_file "$NEMO_DIR/open-in-vscode.nemo_action" "Open in VS Code Nemo Action"
 check_file "$NEMO_DIR/extract-mp3.nemo_action" "Extract MP3 audio from any video file"
 check_file "$NEMO_DIR/extract-multi-mp3.nemo_action" "Extract MP3 audio from multiple files"
+check_file "$NEMO_DIR/organize-photos.nemo_action" "Organize Photos Nemo Action"
+check_exec "$TARGET_HOME/.local/bin/organize_photos.sh" "Organize Photos Helper Script"
 
 # 4. Desktop Notification Functional Test
 echo -e "\n${YELLOW}4. Desktop Notification Functional Test${NC}"

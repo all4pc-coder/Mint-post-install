@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Organize Photos by Year
+Comment=Sort photos into Year folders and videos into Year/movies
+Exec=/home/YOUR_USERNAME/.local/bin/organize_photos.sh %F
+Icon-Name=folder-pictures
+Selection=none
+Extensions=dir;
+Quote=double
