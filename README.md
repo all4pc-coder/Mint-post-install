@@ -1,5 +1,6 @@
 # Mint Post-Install Tweaks
 [![ShellCheck Lint](https://github.com)](https://github.com)
+
 An automated post-installation setup, optimization, and verification toolkit for **Linux Mint 22.3 (Cinnamon)**.
 
 ---
