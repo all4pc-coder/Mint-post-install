@@ -1,5 +1,5 @@
 # Mint Post-Install Tweaks
-[![ShellCheck Lint](github.com/all4pc-coder/Mint-post-install/actions/workflows/lint.yml/badge.svg)](github.com/all4pc-coder/Mint-post-install/actions/workflows/lint.yml)
+[![ShellCheck Lint](https://github.com/all4pc-coder/Mint-post-install/actions/workflows/lint.yml/badge.svg)](https://github.com/all4pc-coder/Mint-post-install/actions/workflows/lint.yml)
 An automated post-installation setup, optimization, and verification toolkit for **Linux Mint 22.3 (Cinnamon)**.
 
 ---
