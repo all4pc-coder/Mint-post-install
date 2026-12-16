@@ -69,7 +69,11 @@ check_cmd "xournalpp" "Xournal++"
 check_cmd "okular" "Okular PDF Viewer"
 check_cmd "shellcheck" "Shell script analysis tool"
 check_cmd "preload" "Preload Launch Daemon"
+check_cmd "devilspie2" "Automatic Window Placement"
 check_cmd "notify-send" "libnotify-bin (Desktop Notifications)"
+check_cmd "batcat" "batcat (Enhanced cat)"
+check_cmd "rlwrap" "rlwrap (Readline Wrapper for cht.sh)"
+check_cmd "cht.sh" "cheat.sh CLI Client"
 
 # 2. System Settings & Tuning Verification
 echo -e "\n${YELLOW}2. System Tuning & Security Configuration${NC}"
@@ -119,7 +123,25 @@ check_file "$NEMO_DIR/extract-multi-mp3.nemo_action" "Extract MP3 audio from mul
 check_file "$NEMO_DIR/organize-photos.nemo_action" "Organize Photos Nemo Action"
 check_exec "$TARGET_HOME/.local/bin/organize_photos.sh" "Organize Photos Helper Script"
 
-# 4. Desktop Notification Functional Test
+# 4. User Environment, Window Rules & Themes
+echo -e "\n${YELLOW}4. User Environment, Devilspie2 & Nemo Terminal${NC}"
+check_file "$TARGET_HOME/.config/devilspie2/windows.lua" "Devilspie2 Window Rules"
+check_file "$TARGET_HOME/.config/autostart/devilspie2.desktop" "Devilspie2 Autostart Entry"
+check_file "$TARGET_HOME/.bics/bics" "bics Shell Utilities"
+check_file "$TARGET_HOME/.bash.d/cht.sh" "cheat.sh Tab Completion"
+check_file "$TARGET_HOME/.cht.sh/cht.sh.conf" "cheat.sh Configuration"
+check_exec "$TARGET_HOME/.local/bin/patch_nemo_terminal.sh" "Nemo Terminal Theme Patcher"
+
+NEMO_TERM_PY=$(find /usr/share -name "nemo_terminal.py" 2>/dev/null | head -n 1 || true)
+if [[ -n "$NEMO_TERM_PY" ]] && grep -q "#141416" "$NEMO_TERM_PY"; then
+    echo -e "${GREEN}[PASS]${NC} Nemo Terminal custom dark theme applied"
+    PASSED_CHECKS=$((PASSED_CHECKS + 1))
+else
+    echo -e "${RED}[FAIL]${NC} Nemo Terminal custom dark theme missing"
+    FAILED_CHECKS=$((FAILED_CHECKS + 1))
+fi
+
+# 5. Desktop Notification Functional Test
 echo -e "\n${YELLOW}4. Desktop Notification Functional Test${NC}"
 NOTIFY_ERR=""
 NOTIFY_STATUS=0
@@ -143,7 +165,7 @@ else
     FAILED_CHECKS=$((FAILED_CHECKS + 1))
 fi
 
-# 5. Final Summary
+# 6. Final Summary
 echo -e "\n${BLUE}==============================================================================${NC}"
 echo -e "${BLUE} Verification Summary${NC}"
 echo -e "${BLUE}==============================================================================${NC}"
