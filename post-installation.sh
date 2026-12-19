@@ -122,7 +122,7 @@ log "Step 7: Installing bics, cheat.sh, Devilspie2 & Nemo Terminal Theme..."
 BICS_DIR="$TARGET_HOME/.bics"
 if [[ ! -d "$BICS_DIR" ]]; then
     info "Cloning bics..."
-    sudo -u "$TARGET_USER" git clone https://github.com "$BICS_DIR"
+    sudo -u "$TARGET_USER" git clone https://github.com/bahamas10/bics "$BICS_DIR"
 else
     info "Updating existing bics repository..."
     sudo -u "$TARGET_USER" git -C "$BICS_DIR" pull --quiet || true
